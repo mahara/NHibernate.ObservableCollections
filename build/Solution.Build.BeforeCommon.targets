@@ -1,0 +1,61 @@
+<Project>
+
+  <!--
+    PROPERTIES
+  -->
+
+  <!--
+    SOLUTION BUILD (DEFAULT) PROPERTIES
+  -->
+
+  <!--
+
+    ============
+    PATH MODEL
+    ============
+
+    - RuntimeIdentifier (RID) Path Re-evaluation
+
+      Evaluation Order and Timing
+      Properties in Solution.Build.props (loaded through Directory.Build.props)
+      are evaluated BEFORE individual .csproj files are parsed.
+      If RuntimeIdentifier (RID) is defined locally inside a .csproj file
+      or inferred by the .NET SDK (e.g., 'win-x64' for a net48 Exe with PlatformTarget=x64),
+      Solution.Build.props evaluates RID as empty during early import.
+
+      Deferred RID Path Re-evaluation
+      By re-evaluating RID-dependent paths inside Solution.Build.BeforeCommon.targets
+      (loaded via CustomBeforeMicrosoftCommonTargets), RID is resolved from all sources
+      before Microsoft.Common.CurrentVersion.targets and NuGet .targets snapshot IntermediateOutputPath.
+
+      Override Mechanics
+      When '$(RuntimeIdentifier)' is non-empty, path properties append '$(RuntimeIdentifier)\' directly
+      after '$(TargetFramework)\' to isolate intermediate objects, final binaries, and publish outputs.
+      If '$(RuntimeIdentifier)' remains empty, the non-RID paths initialized in Solution.Build.props remain active.
+
+    NOTE:   Redirection is restricted to projects whose normalized IntermediateOutputPath
+            starts with '$(BaseIntermediateOutputBaseFolderPath)'.
+            External or auto-generated projects that isolate their own paths
+            (such as BenchmarkDotNet's gen.csproj using .bdn\<n>\o\, b\, and p\)
+            are skipped so tooling can locate and launch its outputs.
+  -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <_NormalizedIntermediateOutputPath>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)'))</_NormalizedIntermediateOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != '' and $(_NormalizedIntermediateOutputPath.StartsWith('$(BaseIntermediateOutputBaseFolderPath)', StringComparison.OrdinalIgnoreCase))">
+    <IntermediateOutputFolderPath>$(BaseIntermediateOutputFolderPath)$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</IntermediateOutputFolderPath>
+    <IntermediateOutputPath>$(IntermediateOutputFolderPath)</IntermediateOutputPath>
+
+    <OutputBaseFolderPath>$(BaseOutputBaseFolderPath)$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</OutputBaseFolderPath>
+    <OutputFolderPath>$(OutputBaseFolderPath)$(MSBuildProjectName)\</OutputFolderPath>
+    <OutputPath>$(OutputFolderPath)</OutputPath>
+    <OutDir>$(OutputFolderPath)</OutDir>
+
+    <RunWorkingDirectory>$(OutputFolderPath)</RunWorkingDirectory>
+
+    <PublishFolderPath>$(PublishBaseFolderPath)$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\$(MSBuildProjectName)\</PublishFolderPath>
+    <PublishDir>$(PublishFolderPath)</PublishDir>
+  </PropertyGroup>
+
+</Project>
