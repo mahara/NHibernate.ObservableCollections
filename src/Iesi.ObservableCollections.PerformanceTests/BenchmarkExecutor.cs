@@ -89,9 +89,8 @@ public static class BenchmarkExecutor
 
     public static readonly List<Runtime> BaseRuntimes =
     [
+        CoreRuntime.Core11_0,
         CoreRuntime.Core10_0,
-        CoreRuntime.Core90,
-        CoreRuntime.Core80,
         ClrRuntime.Net48,
     ];
 
@@ -1024,7 +1023,7 @@ public static class BenchmarkExecutor
 
     private static Runtime? GetRuntime(this Job job)
     {
-        return job.Environment.Runtime;
+        return job.Infrastructure?.Runtime;
     }
 
     private static string GetDisplayName(this Runtime? runtime)
@@ -1041,7 +1040,49 @@ public static class BenchmarkExecutor
 
     private static string GetTargetFrameworkMoniker(this Runtime? runtime)
     {
-        return runtime?.MsBuildMoniker ?? string.Empty;
+        if (runtime?.Version is not { } version)
+        {
+            return string.Empty;
+        }
+
+        return runtime switch
+        {
+            CoreRuntime or
+            NativeAotRuntime
+            =>
+            GetNetTargetFrameworkMoniker(version),
+
+            MonoCoreRuntime or
+            MonoWasmRuntime or
+            MonoWasmAotRuntime or
+            CoreWasmRuntime
+            =>
+            GetNetTargetFrameworkMoniker(version),
+
+            MonoRuntime
+            =>
+            GetMonoTargetFrameworkMoniker(version),
+
+            ClrRuntime
+            =>
+            $"net{version.Major}{version.Minor}",
+
+            _ => version.ToString()
+        };
+    }
+
+    private static string GetNetTargetFrameworkMoniker(Version version)
+    {
+        return version.Major >= 5 ?
+               $"net{version.Major}.{version.Minor}" :
+               $"netcoreapp{version.Major}.{version.Minor}";
+    }
+
+    private static string GetMonoTargetFrameworkMoniker(Version version)
+    {
+        return version.Major >= 5 ?
+               $"net{version.Major}.{version.Minor}" :
+               $"net{version.Major}{version.Minor}";
     }
 
     public static bool HasMemoryFeature(BenchmarkFeatures features)
