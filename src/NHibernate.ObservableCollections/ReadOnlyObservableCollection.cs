@@ -63,7 +63,7 @@ namespace Iesi.Collections.Generic
 #else
         public static ReadOnlyObservableCollection<T> Empty { get; } =
 #endif
-            new ReadOnlyObservableCollection<T>(new ObservableCollection<T>());
+            new ReadOnlyObservableCollection<T>([]);
 
         private void OnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
