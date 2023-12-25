@@ -58,7 +58,11 @@ namespace Iesi.Collections.Generic
         /// </summary>
         /// <value>An empty <see cref="ReadOnlyObservableCollection{T}" />.</value>
         /// <remarks>The returned instance is immutable and will always be empty.</remarks>
+#if NET8_0_OR_GREATER
+        public static new ReadOnlyObservableCollection<T> Empty { get; } =
+#else
         public static ReadOnlyObservableCollection<T> Empty { get; } =
+#endif
             new ReadOnlyObservableCollection<T>(new ObservableCollection<T>());
 
         private void OnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
