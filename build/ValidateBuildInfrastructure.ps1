@@ -9,7 +9,8 @@
 #
 # Section spacing:
 # - 1 blank line separates distinct sections (status header, folder paths,
-#   "Build units:", and each "$Difference" block on failure).
+#   "Build units:", and "Differences between PowerShell and CMD configuration:"
+#   plus each "$Difference" block on failure).
 # - 0 blank lines separate repeated entries inside the same section
 #   (workspace/build-configuration path lines and individual build unit items).
 #
@@ -161,7 +162,7 @@ function Add-ComparisonDifference {
     )
 
     if ($PowerShellValue -cne $CmdValue) {
-        $Differences.Add("$Name`n  .ps1 = `"$PowerShellValue`"`n  .cmd = `"$CmdValue`"")
+        $Differences.Add("  $Name`n    .ps1 = `"$PowerShellValue`"`n    .cmd = `"$CmdValue`"")
     }
 }
 
@@ -707,6 +708,8 @@ foreach ($BuildUnit in $BuildUnits) {
 if ($Differences.Count -gt 0) {
     Write-Host 'Build infrastructure validation failed.'
     Write-Host
+
+    Write-Host 'Differences between PowerShell and CMD configuration:'
 
     foreach ($Difference in $Differences) {
         Write-Host $Difference

@@ -78,12 +78,12 @@ REM - 1 blank line separates distinct functions/operations, including
 REM   PACKAGE → its dependent 2-space-indented PACKAGE_NEV sub-step.
 REM - 0 blank lines separate repeated calls of the same function with different
 REM   parameters (BUILD_PARAMETERS, TEST_PARAMETERS, PACKAGE_PARAMETERS,
-REM   PACKAGE_NEV_PARAMETERS, and per-item "Resolved frameworks." diagnostics).
+REM   PACKAGE_NEV_PARAMETERS, and per-item "Frameworks:" diagnostics).
 REM
 REM Levels:
 REM - Outer wrapper: command line → first line of output (unconditional leading blank line;
 REM   emitted by outer BuildPackages.cmd, never by this inner script)
-REM - Level 0 (optional, --diagnostics): "Resolved parameters." → Build Unit (CALL :ECHO_EX)
+REM - Level 0 (optional, --diagnostics): "Parameters:" → Build Unit (CALL :ECHO_EX)
 REM - Level 1: Build Unit ==== banner → Build phase
 REM - Level 2: Build → Test → Package → next Build Unit
 REM - Level 3: PACKAGE → PACKAGE_NEV (2-space indent)
@@ -310,7 +310,7 @@ IF DEFINED ARGUMENT___SHOW_DIAGNOSTICS (
 )
 
 IF /I "!PARAMETER___SHOW_DIAGNOSTICS!" == "true" (
-    ECHO Resolved parameters.
+    ECHO Parameters:
     ECHO   PARAMETER___RUN_BUILD:            !PARAMETER___RUN_BUILD!
     ECHO   PARAMETER___RUN_TEST:             !PARAMETER___RUN_TEST!
     ECHO   PARAMETER___RUN_PACKAGE:          !PARAMETER___RUN_PACKAGE!
@@ -1000,7 +1000,7 @@ IF NOT DEFINED RESOLVE_FRAMEWORKS_PARAMETER___RESOLVED_FRAMEWORKS (
     ECHO     Available frameworks:   "!RESOLVE_FRAMEWORKS_PARAMETER___AVAILABLE_FRAMEWORKS!"
     ECHO     Requested frameworks:   "!RESOLVE_FRAMEWORKS_PARAMETER___REQUESTED_FRAMEWORKS!"
 ) ELSE IF /I "!RESOLVE_FRAMEWORKS_PARAMETER___SHOW_DIAGNOSTICS!" == "true" (
-    ECHO   Resolved frameworks.
+    ECHO   Frameworks:
     ECHO     Available frameworks:   "!RESOLVE_FRAMEWORKS_PARAMETER___AVAILABLE_FRAMEWORKS!"
     ECHO     Requested frameworks:   "!RESOLVE_FRAMEWORKS_PARAMETER___REQUESTED_FRAMEWORKS!"
     ECHO     Resolved frameworks:    "!RESOLVE_FRAMEWORKS_PARAMETER___RESOLVED_FRAMEWORKS!"

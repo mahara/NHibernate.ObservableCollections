@@ -388,12 +388,12 @@
 #   PACKAGE → its dependent 2-space-indented PACKAGE_NEV sub-step.
 # - 0 blank lines separate repeated calls of the same function with different
 #   parameters (BUILD_PARAMETERS, TEST_PARAMETERS, PACKAGE_PARAMETERS,
-#   PACKAGE_NEV_PARAMETERS, and per-item "Resolved frameworks." diagnostics).
+#   PACKAGE_NEV_PARAMETERS, and per-item "Frameworks:" diagnostics).
 #
 # Levels:
 # - Outer wrapper: command line → first line of output (unconditional leading blank line;
 #   emitted by outer BuildPackages.ps1, never by this inner script)
-# - Level 0 (optional, --diagnostics): "Resolved parameters." → Build Unit (Write-HostEx -ShouldWrite)
+# - Level 0 (optional, --diagnostics): "Parameters:" → Build Unit (Write-HostEx -ShouldWrite)
 # - Level 1: Build Unit ==== banner → Build phase
 # - Level 2: Build → Test → Package → next Build Unit
 # - Level 3: PACKAGE → PACKAGE_NEV (2-space indent)
@@ -634,7 +634,7 @@ function Initialize-Parameters {
     }
 
     if ($script:PARAMETER___SHOW_DIAGNOSTICS) {
-        Write-Host 'Resolved parameters.'
+        Write-Host 'Parameters:'
         Write-Host "  PARAMETER___RUN_BUILD:            $script:PARAMETER___RUN_BUILD"
         Write-Host "  PARAMETER___RUN_TEST:             $script:PARAMETER___RUN_TEST"
         Write-Host "  PARAMETER___RUN_PACKAGE:          $script:PARAMETER___RUN_PACKAGE"
@@ -1386,7 +1386,7 @@ function Resolve-Frameworks {
         Write-Host "    Requested frameworks:   `"$($RequestedFrameworks -join ';')`""
     }
     elseif ($ShowDiagnostics) {
-        Write-Host '  Resolved frameworks.'
+        Write-Host '  Frameworks:'
         Write-Host "    Available frameworks:   `"$($AvailableFrameworks -join ';')`""
         Write-Host "    Requested frameworks:   `"$($RequestedFrameworks -join ';')`""
         Write-Host "    Resolved frameworks:    `"$($resolvedFrameworks -join ';')`""
