@@ -88,8 +88,6 @@ public static class BenchmarkExecutor
     public static readonly List<Runtime> BaseRuntimes =
     [
         CoreRuntime.Core10_0,
-        CoreRuntime.Core90,
-        CoreRuntime.Core80,
         ClrRuntime.Net48,
     ];
 
