@@ -1,8 +1,10 @@
 using System.Diagnostics.CodeAnalysis;
+#if !NET11_0_OR_GREATER
 using System.Globalization;
+#endif
 using System.Reflection;
 using System.Runtime.CompilerServices;
-#if NET
+#if !NET11_0_OR_GREATER && !NETFRAMEWORK
 using System.Runtime.InteropServices;
 #endif
 
@@ -1119,6 +1121,7 @@ internal static class StringExtensions
         };
 #endif
 
+#if !NET11_0_OR_GREATER
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static int LastIndexOf(this string str, char value, StringComparison comparisonType) =>
         comparisonType switch
@@ -1135,6 +1138,7 @@ internal static class StringExtensions
             StringComparison.InvariantCultureIgnoreCase => CultureInfo.InvariantCulture.CompareInfo.LastIndexOf(str, value, CompareOptions.IgnoreCase),
             _ => throw new ArgumentOutOfRangeException(nameof(comparisonType), comparisonType, null)
         };
+#endif
 
 #if NETFRAMEWORK
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1142,6 +1146,7 @@ internal static class StringExtensions
         str.Length > 0 && str[0] == value;
 #endif
 
+#if !NET11_0_OR_GREATER
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool StartsWith(this string str, char value, StringComparison comparisonType)
     {
@@ -1152,6 +1157,7 @@ internal static class StringExtensions
         return str.AsSpan().StartsWith(target, comparisonType);
 #endif
     }
+#endif
 
 #if NETFRAMEWORK
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1159,6 +1165,7 @@ internal static class StringExtensions
         str.Length > 0 && str[^1] == value;
 #endif
 
+#if !NET11_0_OR_GREATER
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool EndsWith(this string str, char value, StringComparison comparisonType)
     {
@@ -1169,6 +1176,7 @@ internal static class StringExtensions
         return str.AsSpan().EndsWith(target, comparisonType);
 #endif
     }
+#endif
 
 #if NETFRAMEWORK
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
